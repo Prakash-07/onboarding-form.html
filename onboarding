@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Onboarding Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .employee-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .form-section {
+            padding: 25px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .form-section:last-child {
+            border-bottom: none;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #4a6491;
+        }
+        
+        h3 {
+            color: #4a6491;
+            margin: 20px 0 15px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #f2f6fc;
+            font-weight: 600;
+        }
+        
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .checkbox-container input[type="checkbox"] {
+            width: auto;
+            margin-right: 10px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #4a6491;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #2c3e50;
+        }
+        
+        .form-actions {
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 0;
+            }
+            
+            input, select {
+                padding: 10px;
+            }
+            
+            .form-section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-user-tie"></i>
+            </div>
+            <h1>Employee Joining Checklist</h1>
+            <p class="subtitle">Onboarding New Employees</p>
+        </header>
+        
+        <form id="onboardingForm">
+            <div class="employee-info">
+                <div class="form-group">
+                    <label for="employeeName">Employee Name</label>
+                    <input type="text" id="employeeName" name="employeeName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="joiningDate">Joining Date</label>
+                    <input type="date" id="joiningDate" name="joiningDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <input type="text" id="department" name="department" required>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2>IT Onboarding Checklist</h2>
+                
+                <h3>1. Offer Letter & Documents</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Document</th>
+                            <th>Allotted (✅)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Signed offer letter and contract</td>
+                            <td>
+                                <div class="checkbox-container">
+                                    <input type="checkbox" id="offerLetter" name="offerLetter">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Completed HR Policy forms</td>
+                            <td>
+                                <div class="checkbox-container">
+                                    <input type="checkbox" id="hrForms" name="hrForms">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Employee details shared with IT for account creation</td>
+                            <td>
+                                <div class="checkbox-container">
+                                    <input type="checkbox" id="itShared" name="itShared">
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>2. IT Equipment Allocation</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Asset Type</th>
+                            <th>Serial No.</th>
+                            <th>Received By</th>
+                            <th>Allotted (✅)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Laptop</td>
+                            <td><input type="text" name="laptopSerial"></td>
+                            <td><input type="text" name="laptopReceived"></td>
+                            <td>
+                                <div class="checkbox-container">
+                                    <input type="checkbox" id="laptopAllotted" name="laptopAllotted">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Mobile Device</td>
+                            <td><input type="text" name="mobileSerial"></td>
+                            <td><input type="text" name="mobileReceived"></td>
+                            <td>
+                                <div class="checkbox-container">
+                                    <input type="checkbox" id="mobileAllotted" name="mobileAllotted">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Biometric</td>
+                            <td><input type="text" name="biometricSerial"></td>
+                            <td><input type="text" name="biometricReceived"></td>
+                            <td>
+                                <div class="checkbox-container">
+                                    <input type="checkbox" id="biometricAllotted" name="biometricAllotted">
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>3. Account Creation</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Account Type</th>
+                            <th>Completed (✅)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Corporate Email ID</td>
+                            <td>
+                                <div class="checkbox-container">
+                                    <input type="checkbox" id="emailAccount" name="emailAccount">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Login Credentials</td>
+                            <td>
+                                <div class="checkbox-container">
+                                    <input type="checkbox" id="loginCredentials" name="loginCredentials">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>VPN & Remote Access Setup</td>
+                            <td>
+                                <div class="checkbox-container">
+                                    <input type="checkbox" id="vpnSetup" name="vpnSetup">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Google Workspace access granted</td>
+                            <td>
+                                <div class="checkbox-container">
+                                    <input type="checkbox" id="googleWorkspace" name="googleWorkspace">
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>4. First-Day Setup (For HR/IT Teams)</h3>
+                <div class="checkbox-container">
+                    <input type="checkbox" id="laptopSetup" name="laptopSetup">
+                    <label for="laptopSetup">Laptop/Desktop handed over & tested</label>
+                </div>
+                <div class="checkbox-container">
+                    <input type="checkbox" id="wifiSetup" name="wifiSetup">
+                    <label for="wifiSetup">Wi-Fi & Network Access configured</label>
+                </div>
+                <div class="checkbox-container">
+                    <input type="checkbox" id="printerSetup" name="printerSetup">
+                    <label for="printerSetup">Printers/Scanners access granted (if needed)</label>
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn">Submit Onboarding Form</button>
+            </div>
+        </form>
+    </div>
+    
+    <footer>
+        <p>© 2023 Company Name. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('onboardingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Basic validation
+            const employeeName = document.getElementById('employeeName').value;
+            const joiningDate = document.getElementById('joiningDate').value;
+            
+            if (!employeeName || !joiningDate) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // In a real application, you would send this data to a server
+            alert(`Onboarding form for ${employeeName} submitted successfully!`);
+            
+            // You could redirect or reset the form here
+            // this.reset();
+        });
+    </script>
+</body>
+</html>
